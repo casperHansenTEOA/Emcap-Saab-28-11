@@ -1,7 +1,6 @@
 #pragma once
 
-#include <vector>
-#include <string>
+#include <set>
 #include "human.h"
 #include "car.h" 
 
@@ -14,6 +13,6 @@ class garage {
 
   private:
     bool isBig = false;
-    std::vector<human> owners;
+    std::set<human> owners;
     car car;
 };
