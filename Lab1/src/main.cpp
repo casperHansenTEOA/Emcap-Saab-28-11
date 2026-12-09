@@ -8,9 +8,15 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include "human.h"
+
+
 
 class Town
 {
+  std::vector<human> humans;
+  std::vector<garage> garages;
+  std::vector<car> carsOutside;
 
 public:
   Town() = default;
