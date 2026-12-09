@@ -4,15 +4,15 @@
 #include "human.h"
 #include "car.h" 
 
-class garage {    
+class Garage {    
   public:
-    void parkCar(car car);
-    car takeOutCar(car car);
-    void addOwner(human human);
-    void removeOwner(human human);
+    void parkCar(Car car);
+    Car takeOutCar(Car car);
+    void addOwner(Human human);
+    void removeOwner(Human human);
 
   private:
     bool isBig = false;
-    std::set<human> owners;
-    car car;
+    std::set<Human> owners;
+    Car car;
 };

@@ -3,20 +3,20 @@
 #include "human.h"
 #include <iostream>
 
-void garage::parkCar(car car){
-    if (garage::car != NULL){
-        printf("Car %s is already in the garage" , garage::car.get_registration_number());
+void Garage::parkCar(Car car){
+    if (Garage::car != NULL){
+        printf("Car %s is already in the garage" , car.get_registration_number());
     }
 }
 
-car garage::takeOutCar(car car){
+Car Garage::takeOutCar(Car car){
     return car;
 }
 
-void garage::addOwner(human human){
-    garage::owners.insert(human);
+void Garage::addOwner(Human human){
+    Garage::owners.insert(human);
 }
 
-void garage::removeOwner(human human){
-    garage::owners.erase(human);
+void Garage::removeOwner(Human human){
+    Garage::owners.erase(human);
 }

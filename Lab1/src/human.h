@@ -5,23 +5,19 @@
 #include "car.h"
 #include "garage.h"
 
-class human {
+class Human {
 private:
     bool m_truckLicense;
-    std::vector<std::unique_ptr<car>> m_cars;
-    std::shared_ptr<garage> m_garage;
+    std::vector<std::unique_ptr<Car>> m_cars;
+    std::shared_ptr<Garage> m_garage;
 
 public:
-    bool hasTruckLicense(){ return truckLicense; };
-    std::vector<std::shared_ptr<car>>& getCars(){ return cars;}
-    std::shared_ptr<garage> getGarage(){ return garage; };
+    bool hasTruckLicense();
+    std::vector<std::shared_ptr<Car>>& getCars();
+    std::shared_ptr<Garage> getGarage();
 
-    void addCar(std::unique_ptr<car> car){
-        cars.push_back(std::move(car));
-    }
+    void addCar(std::unique_ptr<Car> car);
 
-    void addGarage(std::shared_ptr<garage> garage){
-        m_garage = garage;
-    }
+    void addGarage(std::shared_ptr<Garage> garage);
 };
 

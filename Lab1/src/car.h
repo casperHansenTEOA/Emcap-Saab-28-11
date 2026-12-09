@@ -4,7 +4,7 @@
 #include <algorithm>
 
 
-class trafikverket {
+class Trafikverket {
 	public:
 		bool registrate_car(std::string registration_number) {
 			if (std::find(m_registrated_cars.begin(), m_registrated_cars.end(), registration_number) != m_registrated_cars.end()) {
@@ -16,42 +16,23 @@ class trafikverket {
 		std::vector<std::string> m_registrated_cars;
 };
 
-class car {
+class Car {
 	public:
-		car(std::string registration_number, trafikverket tv) {}
+		Car(std::string registration_number, Trafikverket tv);
 
-		bool start() {
-			std::cout << "Started engine\n";
-			if (m_is_parked) {
-				std::cout << "Not allowed to start car in garage\n";
-				return false;
-			}
-			m_running = true;
-			return true;
-		}
+		bool start();
 
-		bool stop() {
-			std::cout << "Stopped engine\n";
-			return true;
-		}
+		bool stop(); 
 
-		bool is_running() {
-			std::cout << "Engine is running\n";
-			return m_running;
-		}
+		bool isRunning(); 
 
-		std::string get_registration_number() {
-			return m_registration_number;
-		}
+		std::string getRegistrationNumber(); 
 
-		std::string get_engine() {
-			return m_engine;
-		}
+		std::string getEngine(); 
 
 	private:
 		std::string m_registration_number;
 		std::string m_engine;
 		bool m_running;
 		bool m_is_parked;
-				
 };
