@@ -2,6 +2,7 @@
 #include <iostream>
 #include <vector>
 #include <algorithm>
+#include <memory>
 
 
 class Trafikverket {
@@ -35,4 +36,17 @@ class Car {
 		std::string m_engine;
 		bool m_running;
 		bool m_is_parked;
+	protected:
+		bool m_is_big = false;
+};
+
+class Truck : public Car{
+	public:
+		Truck(std::string registration_number, Trafikverket tv);
+		bool notEmpty();
+		bool loadCar(std::unique_ptr<Car> car);
+		std::unique_ptr<Car> emptyCar();
+
+	private:
+		std::vector<std::unique_ptr<Car>> m_cars; 
 };
